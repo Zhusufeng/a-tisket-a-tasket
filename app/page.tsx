@@ -1,8 +1,5 @@
-type Todo = {
-  id: string;
-  text: string;
-  done: boolean;
-};
+import { Todo } from "./lib/definitions";
+import TodoItem from "./components/TodoItem";
 
 export default function Home() {
   const todos: Todo[] = [
@@ -28,11 +25,6 @@ export default function Home() {
     },
   ];
 
-  const todoStyling = (done: boolean) => {
-    if (done) return "line-through";
-    return "";
-  };
-
   return (
     <div className="mx-auto max-w-sm items-center gap-x-4 rounded-xl bg-white p-6 shadow-lg outline outline-black/5 dark:bg-slate-800 dark:shadow-none dark:-outline-offset-1 dark:outline-white/10 font-medium text-black dark:text-white">
       <div>
@@ -45,15 +37,8 @@ export default function Home() {
       <div>
         <h2 className="text-xl">Todos</h2>
         <div className="flex flex-col gap-y-4">
-          {todos.map(todo => {
-            return (
-              <div
-                key={todo.id}
-                className="p-4 rounded-xl outline outline-black/5 dark:-outline-offset-1 dark:outline-white/10"
-              >
-                <div className={todoStyling(todo.done)}>{todo.text}</div>
-              </div>
-            );
+          {todos.map((todo: Todo) => {
+            return <TodoItem key={todo.id} todo={todo} />;
           })}
         </div>
       </div>
