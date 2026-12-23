@@ -8,7 +8,7 @@ export default function Home() {
   const [todos, setTodos] = useState<Todo[]>([]);
   const [todoInput, setTodoInput] = useState("");
 
-  const switchDone = (todoId: string) => {
+  const switchDone = (todoId: string): void => {
     const newTodos = todos.map(t => {
       if (t.id === todoId) {
         return { ...t, done: !t.done };
@@ -19,14 +19,15 @@ export default function Home() {
     setTodos(newTodos);
   };
 
-  const addTodo = (e: SubmitEvent<HTMLFormElement>) => {
+  const addTodo = (e: SubmitEvent) => {
     e.preventDefault();
-    if (!todoInput.trim().length) return;
+    const input = todoInput.trim();
+    if (!input.length) return;
 
     const todoId = crypto?.randomUUID();
     const newTodo = {
       id: todoId,
-      text: todoInput,
+      text: input,
       done: false,
     };
     setTodos([...todos, newTodo]);
@@ -34,34 +35,45 @@ export default function Home() {
   };
 
   return (
-    <div className="mx-auto max-w-sm items-center gap-x-4 rounded-xl bg-white p-6 shadow-lg outline outline-black/5 dark:bg-slate-800 dark:shadow-none dark:-outline-offset-1 dark:outline-white/10 font-medium text-black dark:text-white">
+    <div className="mx-auto max-w-lg items-center gap-x-4 rounded-xl bg-white p-6 shadow-lg outline outline-black/5 dark:bg-slate-800 dark:shadow-none dark:-outline-offset-1 dark:outline-white/10 font-medium">
       <div>
-        <h1 className="text-xl">A Tisket A Tasket</h1>
+        <h1 className="text-xl text-black dark:text-white">
+          A Tisket A Tasket
+        </h1>
       </div>
-      <div>
-        Hello World. This will be a simple to do app in Next.js and Tailwind
-        CSS.
-      </div>
+      <div>This is a simple to do app in Next.js and Tailwind CSS.</div>
       <div className="flex flex-col gap-y-4">
-        <div className="flex gap-x-4">
-          <form onSubmit={e => addTodo(e)}>
-            <input
-              id="todo"
-              name="todo"
-              type="text"
-              onChange={e => setTodoInput(e.currentTarget.value)}
-              value={todoInput}
-            />
-            <button type="submit">Add</button>
-          </form>
-        </div>
-        <h2 className="text-xl">Todos</h2>
-        <div className="flex flex-col gap-y-4">
-          {todos.map((todo: Todo) => {
-            return (
-              <TodoItem key={todo.id} todo={todo} switchDone={switchDone} />
-            );
-          })}
+        <form className="flex gap-x-2" onSubmit={addTodo}>
+          <label className="sr-only" htmlFor="todo">
+            Add a todo
+          </label>
+          <input
+            className="flex-1 rounded-md p-2 outline outline-black/5"
+            id="todo"
+            name="todo"
+            type="text"
+            onChange={e => setTodoInput(e.currentTarget.value)}
+            placeholder="Take out trash"
+            value={todoInput}
+          />
+          <button
+            className="rounded-md p-2 text-white bg-violet-500 hover:bg-violet-600 focus:outline-1 focus:outline-offset-1"
+            type="submit"
+          >
+            Add
+          </button>
+        </form>
+        <h2 className="text-xl text-black dark:text-white">Todos</h2>
+        <div className="flex flex-col gap-y-2">
+          {todos.length ? (
+            todos.map((todo: Todo) => {
+              return (
+                <TodoItem key={todo.id} todo={todo} switchDone={switchDone} />
+              );
+            })
+          ) : (
+            <div>Nothing to do yet.</div>
+          )}
         </div>
       </div>
     </div>
