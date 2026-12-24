@@ -16,7 +16,7 @@ export default function Home() {
         return t;
       }
     });
-    setTodos(newTodos);
+    setTodos(() => newTodos);
   };
 
   const addTodo = (e: SubmitEvent) => {
@@ -30,8 +30,16 @@ export default function Home() {
       text: input,
       done: false,
     };
-    setTodos([...todos, newTodo]);
+    setTodos(prev => [...prev, newTodo]);
     setTodoInput("");
+  };
+
+  const handleDelete = (todoId: string) => {
+    const todoIndex = todos.findIndex(t => t.id === todoId);
+    const newTodos = todos
+      .slice(0, todoIndex)
+      .concat(todos.slice(todoIndex + 1));
+    setTodos(() => newTodos);
   };
 
   return (
@@ -68,7 +76,12 @@ export default function Home() {
           {todos.length ? (
             todos.map((todo: Todo) => {
               return (
-                <TodoItem key={todo.id} todo={todo} switchDone={switchDone} />
+                <TodoItem
+                  key={todo.id}
+                  todo={todo}
+                  switchDone={switchDone}
+                  handleDelete={handleDelete}
+                />
               );
             })
           ) : (
