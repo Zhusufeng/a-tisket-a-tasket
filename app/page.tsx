@@ -9,14 +9,12 @@ export default function Home() {
   const [todoInput, setTodoInput] = useState("");
 
   const switchDone = (todoId: string): void => {
-    const newTodos = todos.map(t => {
-      if (t.id === todoId) {
+    setTodos(prev => {
+      return prev.map(t => {
+        if (t.id !== todoId) return t;
         return { ...t, done: !t.done };
-      } else {
-        return t;
-      }
+      });
     });
-    setTodos(() => newTodos);
   };
 
   const addTodo = (e: SubmitEvent) => {
@@ -35,11 +33,9 @@ export default function Home() {
   };
 
   const handleDelete = (todoId: string) => {
-    const todoIndex = todos.findIndex(t => t.id === todoId);
-    const newTodos = todos
-      .slice(0, todoIndex)
-      .concat(todos.slice(todoIndex + 1));
-    setTodos(() => newTodos);
+    setTodos(prev => {
+      return prev.filter(t => t.id !== todoId);
+    });
   };
 
   return (
